@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전남 중등 수석교사 강정</title>
+    <style>
+        /* 기본 스타일 리셋 및 배경 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        /* 오렌지 그라데이션 배경 */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); /* 따뜻한 오렌지 그라데이션 */
+            z-index: 1;
+        }
+
+        /* 프로필 카드 컨테이너 */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            color: #white;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 3rem 4rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            word-break: keep-all;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 음악 컨트롤러 스타일 */
+        .audio-player {
+            margin-top: 1rem;
+        }
+        
+        audio {
+            outline: none;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 280px;
+            opacity: 0.85;
+            transition: opacity 0.3s;
+        }
+
+        audio:hover {
+            opacity: 1;
+        }
+
+        /* 수국 꽃잎이 떨어지는 캔버스 */
+        #hydrangea-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none; /* 클릭 방해 금지 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 배경 -->
+    <div class="background"></div>
+
+    <!-- 수국 이펙트 캔버스 -->
+    <canvas id="hydrangea-canvas"></canvas>
+
+    <!-- 중앙 소개 카드 -->
+    <div class="container">
+        <h1>전남 중등 수석교사 강정입니다.</h1>
+        
+        <!-- 오디오 플레이어 -->
+        <div class="audio-player">
+            <audio src="bg.mp3" controls autoplay loop></audio>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('hydrangea-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // 브라우저 창 크기에 맞게 캔버스 조절
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // 수국 꽃송이(꽃잎 덩어리) 객체 생성
+        const petalesCount = 30;
+        const petalesArray = [];
+
+        class HydrangeaPetal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 6; // 꽃잎 크기
+                this.speed = Math.random() * 1 + 0.5; // 떨어지는 속도
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 0.02 - 0.01; // 회전 속도
+                this.wind = Math.random() * 0.5 - 0.25; // 좌우 흔들림
+                
+                // 수국 느낌의 색상 조합 (보라, 블루, 핑크, 화이트 톤을 오렌지 배경에 어울리도록 부드럽게 매칭)
+                const colors = [
+                    'rgba(225, 210, 255, 0.7)', // 연보라
+                    'rgba(200, 230, 255, 0.7)', // 연하늘
+                    'rgba(255, 215, 230, 0.7)', // 연분홍
+                    'rgba(255, 255, 255, 0.8)'  // 화이트
+                ];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            // 수국 꽃송이(사중 모양 또는 둥근 꽃잎) 그리기
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+                
+                // 수국 특유의 4닢 꽃송이 형태 시뮬레이션
+                ctx.beginPath();
+                for (let i = 0; i < 4; i++) {
+                    ctx.rotate(Math.PI / 2);
+                    ctx.arc(this.size / 2, 0, this.size / 2, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                
+                // 꽃 수술 부분 작은 점
+                ctx.beginPath();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+
+            update() {
+                this.y += this.speed;
+                this.x += this.wind;
+                this.angle += this.spin;
+
+                // 화면 아래로 사라지면 다시 위에서 생성
+                if (this.y > canvas.height + 20) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                    this.speed = Math.random() * 1 + 0.5;
+                }
+            }
+        }
+
+        // 초기 생성
+        for (let i = 0; i < petalesCount; i++) {
+            petalesArray.push(new HydrangeaPetal());
+        }
+
+        // 애니메이션 루프
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < petalesArray.length; i++) {
+                petalesArray[i].update();
+                petalesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 최신 브라우저 자동재생 정책 대응 (사용자가 화면을 클릭하면 오디오가 재생되도록 보완)
+        window.addEventListener('click', () => {
+            const audio = document.querySelector('audio');
+            if (audio.paused) {
+                audio.play().catch(err => console.log("자동 재생이 차단되었습니다. 플레이어 버튼을 눌러주세요."));
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
